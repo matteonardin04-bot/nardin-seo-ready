@@ -1,6 +1,6 @@
 import { useForm, ValidationError } from '@formspree/react';
-import { S, inp } from './shared';
 import { trackPhoneClick, trackWhatsAppClick } from './tracking';
+import { S, inp } from './shared';
 
 export default function ContactForm({ mobile, defaultService }: { mobile: boolean; defaultService?: string }) {
   const [state, handleSubmit] = useForm('xnjowlpd');
@@ -22,10 +22,10 @@ export default function ContactForm({ mobile, defaultService }: { mobile: boolea
         </div>
         <div>
           <p style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.2em', color: S.gray, textTransform: 'uppercase', marginBottom: 6 }}>Email</p>
-          <a href="mailto:info@nardinautotrasporti.it" style={{ color: S.orange, fontSize: 16, textDecoration: 'none' }}>info@nardinautotrasporti.it</a>
+          <a href="mailto:info@nardinautotrasporti.it" style={{ color: S.orange, fontWeight: 600, fontSize: 16, textDecoration: 'none' }}>info@nardinautotrasporti.it</a>
         </div>
         <div style={{ marginTop: 'auto', paddingTop: 24, borderTop: `1px solid ${S.border}` }}>
-          <p style={{ fontSize: 12, color: '#9CA3AF', lineHeight: 1.7 }}>
+          <p style={{ fontSize: 12, color: '#4B5057', lineHeight: 1.7 }}>
             Nardin Autotrasporti s.n.c.<br />P.IVA 01762870226<br />Albo Autotrasportatori TN/2053832Z
           </p>
         </div>
@@ -36,7 +36,7 @@ export default function ContactForm({ mobile, defaultService }: { mobile: boolea
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%', textAlign: 'center', gap: 14 }}>
             <div style={{ fontFamily: S.bebas, fontSize: 72, color: S.orange }}>✓</div>
             <h3 style={{ fontFamily: S.bebas, fontSize: 32, color: S.text }}>ANFRAGE GESENDET</h3>
-            <p style={{ color: S.muted, fontSize: 17, lineHeight: 1.6 }}>Wir rufen Sie innerhalb von 2 Stunden während der Geschäftszeiten zurück.<br />Dringend: <a href="tel:+390461990268" onClick={trackPhoneClick} style={{ color: S.orange, textDecoration: 'underline' }}>0461 990268</a></p>
+            <p style={{ color: S.muted, fontSize: 17, lineHeight: 1.6 }}>Wir rufen Sie innerhalb von 2 Stunden während der Geschäftszeiten zurück.<br />Dringend: <a href="tel:+390461990268" onClick={trackPhoneClick} style={{ color: S.orange, textDecoration: 'none' }}>0461 990268</a></p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -83,7 +83,7 @@ export default function ContactForm({ mobile, defaultService }: { mobile: boolea
             <button type="submit" disabled={state.submitting} style={{ background: S.orange, color: '#fff', border: 'none', padding: 18, cursor: state.submitting ? 'not-allowed' : 'pointer', opacity: state.submitting ? 0.6 : 1, fontSize: 13, fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase' }}>
               {state.submitting ? 'WIRD GESENDET...' : 'KOSTENLOSES ANGEBOT ANFORDERN'}
             </button>
-            <p style={{ fontSize: 13, color: '#9CA3AF', textAlign: 'center' }}>Wir rufen Sie innerhalb von 2 Stunden während der Geschäftszeiten zurück. Dringend: <a href="tel:+390461990268" onClick={trackPhoneClick} style={{ color: S.orange, textDecoration: 'underline' }}>0461 990268</a></p>
+            <p style={{ fontSize: 13, color: '#4B5057', textAlign: 'center' }}>Wir rufen Sie innerhalb von 2 Stunden während der Geschäftszeiten zurück. Dringend: <a href="tel:+390461990268" onClick={trackPhoneClick} style={{ color: '#9A3412', fontWeight: 600, textDecoration: 'none' }}>0461 990268</a></p>
           </form>
         )}
       </div>

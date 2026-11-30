@@ -2,13 +2,13 @@ import { useEffect } from 'react';
 import { altPaths } from './LangSwitch';
 
 export const S = {
-  orange: '#EA580C',
-  black: '#0A0A0A',
-  dark: '#111111',
-  border: '#1C1C1C',
-  text: '#F5F5F0',
-  muted: '#9CA3AF',
-  gray: '#A3A3A3',
+  orange: '#C2410C',
+  black: '#FFFFFF',
+  dark: '#F4F5F7',
+  border: '#E3E5E8',
+  text: '#15171A',
+  muted: '#3F4246',
+  gray: '#565A60',
   bebas: "'Bebas Neue', sans-serif",
   inter: "'Inter', sans-serif",
 };

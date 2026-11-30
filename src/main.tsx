@@ -14,13 +14,6 @@ const AutokranvermietungDe = lazy(() => import('./pages/de/AutokranvermietungDe'
 const SchwertransporteDe = lazy(() => import('./pages/de/SchwertransporteDe'));
 const BaukranDe = lazy(() => import('./pages/de/BaukranDe'));
 const IndustrielogistikDe = lazy(() => import('./pages/de/IndustrielogistikDe'));
-// Fonts served from our own domain instead of Google Fonts: one less external,
-// render-blocking request on every page (latin subset covers Italian and German).
-import '@fontsource/inter/latin-400.css';
-import '@fontsource/inter/latin-500.css';
-import '@fontsource/inter/latin-600.css';
-import '@fontsource/inter/latin-700.css';
-import '@fontsource/bebas-neue/latin-400.css';
 import './index.css';
 
 // Scrolls to the top of the page every time the route changes.
@@ -34,25 +27,48 @@ function ScrollToTop() {
   return null;
 }
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <BrowserRouter>
-      <ScrollToTop />
-      <Suspense fallback={null}>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/noleggio-autogru-trento" element={<NoleggioAutogru />} />
-        <Route path="/trasporti-eccezionali-trentino" element={<TrasportiEccezionali />} />
-        <Route path="/trasporto-gru-edili" element={<TrasportoGruEdili />} />
-        <Route path="/logistica-industriale" element={<LogisticaIndustriale />} />
-        <Route path="/de" element={<HomeDe />} />
-        <Route path="/de/autokranvermietung-trient" element={<AutokranvermietungDe />} />
-        <Route path="/de/schwertransporte-trentino" element={<SchwertransporteDe />} />
-        <Route path="/de/baukran-transport-montage" element={<BaukranDe />} />
-        <Route path="/de/industrielogistik" element={<IndustrielogistikDe />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-      </Suspense>
-    </BrowserRouter>
-  </React.StrictMode>
-);
+// Pagine pre-renderizzate: la pagina della prima visita viene caricata prima di "attaccare" React
+// all'HTML già presente (hydrate), così il contenuto resta a schermo senza essere ridisegnato.
+const loaders: Record<string, () => Promise<{ default: React.ComponentType }>> = {
+  '/': () => import('./pages/Home'),
+  '/noleggio-autogru-trento': () => import('./pages/NoleggioAutogru'),
+  '/trasporti-eccezionali-trentino': () => import('./pages/TrasportiEccezionali'),
+  '/trasporto-gru-edili': () => import('./pages/TrasportoGruEdili'),
+  '/logistica-industriale': () => import('./pages/LogisticaIndustriale'),
+  '/de': () => import('./pages/de/HomeDe'),
+  '/de/autokranvermietung-trient': () => import('./pages/de/AutokranvermietungDe'),
+  '/de/schwertransporte-trentino': () => import('./pages/de/SchwertransporteDe'),
+  '/de/baukran-transport-montage': () => import('./pages/de/BaukranDe'),
+  '/de/industrielogistik': () => import('./pages/de/IndustrielogistikDe'),
+};
+const lazyPages: Record<string, React.ComponentType> = {
+  '/': Home, '/noleggio-autogru-trento': NoleggioAutogru, '/trasporti-eccezionali-trentino': TrasportiEccezionali,
+  '/trasporto-gru-edili': TrasportoGruEdili, '/logistica-industriale': LogisticaIndustriale, '/de': HomeDe,
+  '/de/autokranvermietung-trient': AutokranvermietungDe, '/de/schwertransporte-trentino': SchwertransporteDe,
+  '/de/baukran-transport-montage': BaukranDe, '/de/industrielogistik': IndustrielogistikDe,
+};
+
+async function start() {
+  const root = document.getElementById('root')!;
+  const prerendered = root.hasAttribute('data-pre');
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  const pages = { ...lazyPages };
+  if (prerendered && loaders[path]) pages[path] = (await loaders[path]()).default;
+  const P = (p: string) => { const C = pages[p]; return <C />; };
+  const app = (
+    <React.StrictMode>
+      <BrowserRouter>
+        <ScrollToTop />
+        <Suspense fallback={null}>
+        <Routes>
+          {Object.keys(pages).map(p => <Route key={p} path={p} element={P(p)} />)}
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+        </Suspense>
+      </BrowserRouter>
+    </React.StrictMode>
+  );
+  if (prerendered) ReactDOM.hydrateRoot(root, app);
+  else ReactDOM.createRoot(root).render(app);
+}
+start();
