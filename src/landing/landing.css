@@ -381,5 +381,6 @@
 .np .unit .tag, .np .case .kicker{ font-size: 12px; letter-spacing: .12em; }
 .np .trust b{ font-size: 22px; overflow-wrap: anywhere; hyphens: auto; }
 .np .trust div{ padding: 16px 12px; }}
+.np .foot h3.fh{ font-family: var(--sans); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 12px; line-height: 1.4; }
 .np .logos-track ul{ animation: none; }
 .np .form-err{ color: #B91C1C; font-size: 14px; margin-top: 10px; }
