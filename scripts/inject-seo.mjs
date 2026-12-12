@@ -171,27 +171,27 @@ console.log('SEO static snapshot injected into dist/index.html');
 const PAGES = {
   '/noleggio-autogru-trento': {
     src: 'src/pages/NoleggioAutogru.tsx',
-    image: '/images/progetto-1.webp',
-    title: 'Noleggio Autogrù Trento | Effer e Hiab fino a 95 t/m — Nardin',
-    description: 'Noleggio autogrù a Trento con operatore. Effer e Hiab fino a 95 t/m, per montaggi industriali, carpenterie metalliche e spazi angusti. Preventivo in 24h.',
+    image: '/images/gru-4.webp',
+    title: "Noleggio Autogrù con Operatore a Trento | Effer e Hiab fino a 95 t/m — Nardin",
+    description: "Noleggio autogrù con operatore a Trento e in tutto il Trentino. Effer e Hiab fino a 95 t/m per montaggi industriali, carpenteria metallica e spazi stretti. Preventivo gratuito in 24 ore.",
   },
   '/trasporti-eccezionali-trentino': {
     src: 'src/pages/TrasportiEccezionali.tsx',
-    image: '/images/progetto-3.webp',
-    title: 'Trasporti Eccezionali Trentino | Permessi e Scorta Inclusi — Nardin',
-    description: 'Trasporti eccezionali per carichi fuori sagoma in Trentino, Veneto e Lombardia. Permessi speciali e scorta tecnica gestiti internamente. Preventivo gratuito.',
+    image: '/images/camion-4.webp',
+    title: "Trasporti Eccezionali Trentino e Nord Italia | Permessi e Scorta Inclusi — Nardin",
+    description: "Trasporti eccezionali in Trentino e Nord Italia: carichi fino a 30 m di lunghezza e 30 t. Permessi e scorta tecnica gestiti da noi, preventivo gratuito in 24 ore.",
   },
   '/trasporto-gru-edili': {
     src: 'src/pages/TrasportoGruEdili.tsx',
-    image: '/images/progetto-1.webp',
-    title: 'Trasporto Gru Edili Trento | Smontaggio e Montaggio Potain — Nardin',
-    description: 'Smontaggio, trasporto e rimontaggio di gru a torre Potain e similari a Trento e Nord Italia. Pianificazione logistica completa per cantieri di ogni dimensione.',
+    image: '/images/camion-6.webp',
+    title: "Trasporto Gru Edili Trento | Smontaggio e Montaggio Gru a Torre — Nardin",
+    description: "Smontaggio, trasporto e rimontaggio di gru a torre di ogni marca a Trento e in Nord Italia, anche in centro storico. Servizio completo, preventivo gratuito in 24 ore.",
   },
   '/logistica-industriale': {
     src: 'src/pages/LogisticaIndustriale.tsx',
-    image: '/images/progetto-2.webp',
-    title: 'Logistica Industriale Trento | Movimentazione Macchinari — Nardin',
-    description: 'Movimentazione macchinari pesanti, macchine utensili, prefabbricati e carpenteria metallica a Trento e Nord Italia. Soluzioni su misura, preventivo gratuito.',
+    image: '/images/camion-5.webp',
+    title: "Logistica Industriale Trento | Trasporto e Posizionamento Macchinari — Nardin",
+    description: "Logistica industriale a Trento e in Nord Italia: trasporto e posizionamento di macchinari, impianti, prefabbricati e carpenteria metallica. Preventivo gratuito in 24 ore.",
   },
 };
 
@@ -205,27 +205,27 @@ Object.assign(PAGES, {
   },
   '/de/autokranvermietung-trient': {
     src: 'src/pages/de/AutokranvermietungDe.tsx',
-    image: '/images/progetto-1.webp',
-    title: 'Autokranvermietung Trient | Effer und Hiab bis 95 mt — Nardin',
-    description: 'Autokranvermietung in Trient mit Kranführer. Effer und Hiab bis 95 mt für Industriemontagen, Stahlbau und enge Platzverhältnisse. Angebot in 24 Std.',
+    image: '/images/gru-4.webp',
+    title: "Autokranvermietung mit Kranführer in Trient | Effer und Hiab bis 95 mt — Nardin",
+    description: "Autokranvermietung mit Kranführer in Trient und im ganzen Trentino. Effer und Hiab bis 95 mt für Industriemontagen, Stahlbau und enge Platzverhältnisse. Kostenloses Angebot in 24 Std.",
   },
   '/de/schwertransporte-trentino': {
     src: 'src/pages/de/SchwertransporteDe.tsx',
-    image: '/images/progetto-3.webp',
-    title: 'Schwertransporte Trentino | Genehmigungen und Begleitung inklusive — Nardin',
-    description: 'Schwertransporte für übergroße Ladungen im Trentino, in Venetien und der Lombardei. Sondergenehmigungen und Begleitfahrzeuge intern abgewickelt. Kostenloses Angebot.',
+    image: '/images/camion-4.webp',
+    title: "Schwertransporte Trentino und Norditalien | Genehmigungen und Begleitung inklusive — Nardin",
+    description: "Schwertransporte im Trentino und in Norditalien: Ladungen bis 30 m Länge und 30 t. Genehmigungen und Begleitfahrzeuge übernehmen wir, kostenloses Angebot in 24 Std.",
   },
   '/de/baukran-transport-montage': {
     src: 'src/pages/de/BaukranDe.tsx',
-    image: '/images/progetto-1.webp',
-    title: 'Baukran-Transport Trient | Demontage und Montage Potain — Nardin',
-    description: 'Demontage, Transport und Wiedermontage von Potain-Turmdrehkranen und ähnlichen Modellen in Trient und Norditalien. Komplette Logistikplanung für Baustellen jeder Größe.',
+    image: '/images/camion-6.webp',
+    title: "Baukran-Transport Trient | Demontage und Montage von Turmdrehkranen — Nardin",
+    description: "Demontage, Transport und Wiedermontage von Turmdrehkranen aller Marken in Trient und Norditalien, auch in der Altstadt. Komplettservice, kostenloses Angebot in 24 Std.",
   },
   '/de/industrielogistik': {
     src: 'src/pages/de/IndustrielogistikDe.tsx',
-    image: '/images/progetto-2.webp',
-    title: 'Industrielogistik Trient | Maschinentransport — Nardin',
-    description: 'Transport und Umsetzen von Schwermaschinen, Werkzeugmaschinen, Fertigteilen und Stahlbau in Trient und Norditalien. Maßgeschneiderte Lösungen, kostenloses Angebot.',
+    image: '/images/camion-5.webp',
+    title: "Industrielogistik Trient | Maschinentransport und Positionierung — Nardin",
+    description: "Industrielogistik in Trient und Norditalien: Transport und Positionierung von Maschinen, Anlagen, Fertigteilen und Stahlbau. Kostenloses Angebot in 24 Std.",
   },
 });
 
@@ -305,8 +305,9 @@ for (const [path, page] of Object.entries(PAGES)) {
     preload,
     image: page.image,
   }), path);
-  // Le pagine tedesche non devono mostrare a Google il testo italiano di riserva
-  if (path === '/de' || path.startsWith('/de/')) pageHtml = pageHtml.replace(/<noscript>[\s\S]*?<\/noscript>/, '');
+  // Il testo di riserva nel <noscript> è quello della homepage: resta solo sulla homepage,
+  // altrimenti ogni pagina servizio avrebbe anche l'H1 e i contenuti della home.
+  pageHtml = pageHtml.replace(/<noscript>[\s\S]*?<\/noscript>/, '');
   writeFileSync(outFile, pageHtml);
 }
 console.log(`Per-page HTML written for ${Object.keys(PAGES).length} pages (IT + DE)`);
