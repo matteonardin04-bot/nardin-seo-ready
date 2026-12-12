@@ -394,5 +394,7 @@
 .np .mbar a.call{ background: #C2410C; color: #fff; }
 .np .mbar a.wa{ background: #15803D; color: #fff; }
 .np .mbar a:not(.call):not(.wa){ background: #F4F5F7; color: #15171A; border: 1px solid #E3E5E8; }
+.np .unit .ph img[src*="gru-955"]{ object-position: 50% 82%; }
+.np .unit .ph img[src*="gru-525"]{ object-position: 50% 75%; }
 .np .logos-track ul{ animation: none; }
 .np .form-err{ color: #B91C1C; font-size: 14px; margin-top: 10px; }
