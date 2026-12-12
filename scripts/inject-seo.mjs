@@ -252,6 +252,14 @@ const manifestPath = resolve(distDir, '.vite/manifest.json');
 const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf-8')) : {};
 
 // All JS files a manifest entry needs (itself + its static imports), as /assets/... URLs.
+// CSS legato a un chunk (e ai suoi import), come /assets/... URL.
+function chunkCss(key, seen = new Set()) {
+  const entry = manifest[key];
+  if (!entry || seen.has(key)) return [];
+  seen.add(key);
+  return [...(entry.css || []).map(f => `/${f}`), ...(entry.imports || []).flatMap(k => chunkCss(k, seen))];
+}
+
 function chunkFiles(key, seen = new Set()) {
   const entry = manifest[key];
   if (!entry || seen.has(key)) return [];
@@ -259,9 +267,10 @@ function chunkFiles(key, seen = new Set()) {
   return [`/${entry.file}`, ...(entry.imports || []).flatMap(k => chunkFiles(k, seen))];
 }
 const mainFiles = new Set(chunkFiles('index.html'));
+const mainCss = new Set(chunkCss('index.html'));
 const escapeAttr = v => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-function withHead(baseHtml, { title, description, url, preload, image }) {
+function withHead(baseHtml, { title, description, url, preload, image, css = [] }) {
   let out = baseHtml
     .replace(/<title>[^<]*<\/title>/, `<title>${escapeAttr(title)}</title>`)
     .replace(/(<meta name="description" content=")[^"]*(")/, `$1${escapeAttr(description)}$2`)
@@ -272,6 +281,7 @@ function withHead(baseHtml, { title, description, url, preload, image }) {
     .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${escapeAttr(title)}$2`)
     .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${escapeAttr(description)}$2`);
   const links = [
+    ...css.map(f => `    <link rel="stylesheet" crossorigin href="${f}">`),
     ...(image ? [`    <link rel="preload" as="image" href="${image}" fetchpriority="high">`] : []),
     ...preload.map(f => `    <link rel="modulepreload" crossorigin href="${f}">`),
   ].join('\n');
@@ -304,7 +314,12 @@ for (const [path, page] of Object.entries(PAGES)) {
     url: `${SITE_URL}${path}`,
     preload,
     image: page.image,
+    // Il CSS delle pagine servizio parte subito con l'HTML: niente pagina senza stile in attesa del JavaScript.
+    css: chunkCss(page.src).filter(f => !mainCss.has(f)),
   }), path);
+  // Le foto della prima schermata della home non servono alle pagine servizio: toglierle
+  // evita che rubino banda all'immagine principale della pagina.
+  if (page.image) pageHtml = pageHtml.replace(/\s*<link rel="preload" as="image" href="\/images\/hero(?:-m)?\.webp"[^>]*>/g, '');
   // Il testo di riserva nel <noscript> è quello della homepage: resta solo sulla homepage,
   // altrimenti ogni pagina servizio avrebbe anche l'H1 e i contenuti della home.
   pageHtml = pageHtml.replace(/<noscript>[\s\S]*?<\/noscript>/, '');
