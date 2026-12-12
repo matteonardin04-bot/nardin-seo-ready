@@ -383,5 +383,16 @@
 .np .trust div{ padding: 16px 12px; }}
 .np .foot h3.fh{ font-family: var(--sans); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 12px; line-height: 1.4; }
 @media (max-width: 760px){.np .trust div:nth-child(5){ grid-column: 1 / -1; border-left: 0 !important; border-top: 1px solid var(--line); }}
+@media (max-width: 760px){.np .hero-bg{ height: 170px; }
+.np .hero .eyebrow{ font-size: 11px; letter-spacing: .1em; margin-bottom: 8px; }
+.np .hero .eyebrow .eb-y{ display: none; }
+.np .hero h1{ font-size: clamp(30px, 8.6vw, 38px); margin-bottom: 10px; }
+.np .hero .sub{ margin-bottom: 16px; }}
+.np .mbar{ padding: 10px 16px; gap: 8px; z-index: 120; box-shadow: none; border-top: 1px solid #E3E5E8; background: #fff; }
+.np .mbar a{ flex: 1; flex-direction: row; gap: 0; min-height: 48px; padding: 12px 8px; font-size: 13px; font-weight: 700; letter-spacing: .1em; white-space: nowrap; }
+.np .mbar a svg{ display: none; }
+.np .mbar a.call{ background: #C2410C; color: #fff; }
+.np .mbar a.wa{ background: #15803D; color: #fff; }
+.np .mbar a:not(.call):not(.wa){ background: #F4F5F7; color: #15171A; border: 1px solid #E3E5E8; }
 .np .logos-track ul{ animation: none; }
 .np .form-err{ color: #B91C1C; font-size: 14px; margin-top: 10px; }
