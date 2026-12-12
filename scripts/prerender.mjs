@@ -6,7 +6,7 @@ import { resolve } from 'path';
 import { pathToFileURL } from 'url';
 
 const dist = resolve('dist');
-const { render, routes } = await import(pathToFileURL(resolve('dist-ssr/entry-server.js')).href);
+const { render, routes, LANDING_PAGES } = await import(pathToFileURL(resolve('dist-ssr/entry-server.js')).href);
 
 const css = '<style id="pre-css">.pre-d{display:none}@media (min-width:900px){.pre-m{display:none}.pre-d{display:block}}</style>';
 // Sceglie subito la versione giusta (telefono/computer) prima che la pagina venga disegnata.
@@ -15,6 +15,9 @@ const pick = '<script>(function(){var r=document.getElementById("root"),m=innerW
 const defer = (h) => h.replace(/<link rel="preload" as="image"[^>]*>/g, '').replace(/<img([^>]*?) src="/g, '<img$1 data-psrc="');
 // Pagine servizio con layout responsive in CSS: basta una sola versione.
 const SINGLE = new Set(['/noleggio-autogru-trento', '/trasporti-eccezionali-trentino', '/trasporto-gru-edili', '/logistica-industriale', '/de/autokranvermietung-trient', '/de/schwertransporte-trentino', '/de/baukran-transport-montage', '/de/industrielogistik']);
+// Comportamenti delle pagine servizio senza React: menu mobile, tracciamento chiamate/WhatsApp
+// (stessi eventi di src/tracking.ts) e invio del modulo allo stesso Formspree.
+const LANDING_JS = "(function(){var r=document.querySelector('.np');if(!r)return;var F='https://formspree.io/f/xnjowlpd';function m(){return r.querySelector('.mmenu')}r.addEventListener('click',function(e){var t=e.target;if(t.closest('.burger')){m().hidden=false;return}if(t.closest('.mclose')){m().hidden=true;return}var a=t.closest('a');if(!a)return;if(a.closest('.mmenu'))m().hidden=true;var k=a.getAttribute('data-track');if(k&&typeof window.gtag==='function')window.gtag('event',k)});r.addEventListener('submit',function(e){var f=e.target;if(!f.classList||!f.classList.contains('form'))return;e.preventDefault();if(!f.reportValidity())return;var b=f.querySelector('button[type=submit]'),er=f.querySelector('.form-err');if(b)b.disabled=true;if(er)er.hidden=true;fetch(F,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(x){if(!x.ok)throw new Error(x.status);f.classList.add('sent')}).catch(function(){if(er)er.hidden=false}).then(function(){if(b)b.disabled=false})})})();";
 let n = 0;
 for (const url of Object.keys(routes)) {
   const file = url === '/' ? resolve(dist, 'index.html') : resolve(dist, url.slice(1) + '.html');
@@ -22,8 +25,18 @@ for (const url of Object.keys(routes)) {
   let html = readFileSync(file, 'utf8');
   if (!html.includes('<div id="root"></div>')) { console.warn('root non vuoto', file); continue; }
   if (SINGLE.has(url)) {
-    // Pagine servizio: layout solo in CSS, quindi una sola copia (un solo H1 per Google).
-    html = html.replace('<div id="root"></div>', `<div id="root" data-pre>${render(url, false)}</div>`);
+    // Pagine servizio: HTML statico, una sola copia (un solo H1 per Google) e niente app React:
+    // menu, modulo e tracciamento li gestisce un piccolo script qui sotto. Pagina molto più leggera.
+    const p = LANDING_PAGES[url];
+    const ld = { '@context': 'https://schema.org', '@type': 'Service', serviceType: p.serviceName, description: p.serviceDescription,
+      provider: { '@type': 'LocalBusiness', name: 'Nardin Autotrasporti s.n.c.', telephone: '+390461990268',
+        address: { '@type': 'PostalAddress', streetAddress: 'Via Aeroporto, 31', addressLocality: 'Trento', postalCode: '38121', addressRegion: 'TN', addressCountry: 'IT' } },
+      areaServed: ['Trentino-Alto Adige', 'Veneto', 'Lombardia'] };
+    html = html
+      .replace(/\s*<script type="module"[^>]*src="\/assets\/[^"]*"[^>]*><\/script>/g, '')
+      .replace(/\s*<link rel="modulepreload"[^>]*>/g, '')
+      .replace('<div id="root"></div>', `<div id="root">${render(url, false)}</div><script>${LANDING_JS}</script>`)
+      .replace('</head>', `<script type="application/ld+json">${JSON.stringify(ld)}</script></head>`);
   } else {
     const m = defer(render(url, true));
     const d = defer(render(url, false));

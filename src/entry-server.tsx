@@ -12,6 +12,7 @@ import SchwertransporteDe from './pages/de/SchwertransporteDe';
 import BaukranDe from './pages/de/BaukranDe';
 import IndustrielogistikDe from './pages/de/IndustrielogistikDe';
 import { Suspense } from 'react';
+export { LANDING_PAGES } from './landing/LandingPage';
 import type { ComponentType } from 'react';
 
 export const routes: Record<string, ComponentType> = {
