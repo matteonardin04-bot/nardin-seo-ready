@@ -171,7 +171,7 @@ console.log('SEO static snapshot injected into dist/index.html');
 const PAGES = {
   '/noleggio-autogru-trento': {
     src: 'src/pages/NoleggioAutogru.tsx',
-    image: '/images/gru-4.webp',
+    image: '/images/gru-525.webp',
     title: "Noleggio Autogrù con Operatore a Trento | Effer e Hiab fino a 95 t/m — Nardin",
     description: "Noleggio autogrù con operatore a Trento e in tutto il Trentino. Effer e Hiab fino a 95 t/m per montaggi industriali, carpenteria metallica e spazi stretti. Preventivo gratuito in 24 ore.",
   },
@@ -205,7 +205,7 @@ Object.assign(PAGES, {
   },
   '/de/autokranvermietung-trient': {
     src: 'src/pages/de/AutokranvermietungDe.tsx',
-    image: '/images/gru-4.webp',
+    image: '/images/gru-525.webp',
     title: "Autokranvermietung mit Kranführer in Trient | Effer und Hiab bis 95 mt — Nardin",
     description: "Autokranvermietung mit Kranführer in Trient und im ganzen Trentino. Effer und Hiab bis 95 mt für Industriemontagen, Stahlbau und enge Platzverhältnisse. Kostenloses Angebot in 24 Std.",
   },
