@@ -26,11 +26,11 @@ function trackWhatsAppClick() {
 
 const fleetData = [
   // GRU
-  { id: 'g1', name: 'EFFER 955 6S + JIB 6S', cat: 'Gru', cap: '734 kNm — Sbraccio 30+ m', img: '/images/gru-1.webp', desc: 'La nostra gru di punta. Portata massima 24 t, sbraccio idraulico fino a 16 m che con il Jib 6S raggiunge oltre 30 m. Sistema PROGRESS 2.0. Per sollevamenti industriali pesanti dove altri mezzi non arrivano.' },
-  { id: 'g2', name: 'EFFER 685', cat: 'Gru', cap: 'Portata max 19 t — Sbraccio 30 m', img: '/images/gru-2.webp', desc: 'Portata massima 19 t, sbraccio fino a 30 m con Jib. Riferimento per cantieri edili complessi e montaggi di carpenteria metallica. Perfetto equilibrio tra portata e sbraccio.' },
-  { id: 'g3', name: 'HIAB IQ 708', cat: 'Gru', cap: '60-70 t/m — Sbraccio verticale 40 m', img: '/images/gru-3.webp', desc: 'Gru di nuova generazione nella classe 60-70 t/m. Sbraccio verticale fino a 40 m, sistema di controllo SPACEevo per movimenti di precisione millimetrica. Ideale per montaggi industriali complessi.' },
-  { id: 'g4', name: 'EFFER 525 6S + JIB 6S', cat: 'Gru', cap: '446 kNm — Versatile e precisa', img: '/images/gru-4.webp', desc: 'Coppia di carico 446 kNm. Con il Jib 6S raggiunge sbracci importanti mantenendo agilità di manovra. La scelta per cantieri in spazi angusti e zone alpine difficili.' },
-  { id: 'g5', name: 'EFFER 375', cat: 'Gru', cap: 'Compatta e agile — Centri urbani', img: '/images/gru-5.webp', desc: 'La più agile della flotta. Compatta, veloce da posizionare, ideale per interventi rapidi in centri urbani, cantieri con accesso limitato e lavori dove la velocità di set-up fa la differenza.' },
+  { id: 'g1', name: 'EFFER 955 6S + JIB 6S', cat: 'Gru', cap: 'Fino a 95 t/m — Sbraccio oltre 30 m', img: '/images/gru-1.webp', desc: 'La nostra gru di punta: fino a 95 t/m, momento di sollevamento 734 kNm. Portata massima 24 t, sbraccio idraulico 16 m che con il Jib 6S supera i 30 m. Sistema PROGRESS 2.0. Per sollevamenti industriali pesanti dove altri mezzi non arrivano.' },
+  { id: 'g2', name: 'EFFER 685', cat: 'Gru', cap: 'Portata max 16 t — Sbraccio 30 m', img: '/images/gru-2.webp', desc: 'Portata massima 16 t, sbraccio fino a 30 m con Jib, controllo PROGRESS. Riferimento per cantieri edili complessi e montaggi di carpenteria metallica.' },
+  { id: 'g3', name: 'HIAB IQ 708', cat: 'Gru', cap: 'Classe 60 t/m — Portata 20 t', img: '/images/gru-3.webp', desc: 'Gru di nuova generazione in classe 60 t/m, con portata massima 20 t e 7 sfili. Ideale per montaggi industriali complessi e movimenti di precisione.' },
+  { id: 'g4', name: 'EFFER 525 6S + JIB 6S', cat: 'Gru', cap: 'Portata 14,5 t — Jib fino a 29 m', img: '/images/gru-4.webp', desc: 'Portata massima 14,5 t, momento 446 kNm, sbraccio fino a 29 m con il Jib 6S mantenendo agilità di manovra. La scelta per cantieri in spazi angusti e zone alpine difficili.' },
+  { id: 'g5', name: 'EFFER 375', cat: 'Gru', cap: 'Circa 10,5 t — Sbraccio 16,8 m', img: '/images/gru-5.webp', desc: 'La più agile della flotta: portata circa 10,5 t, sbraccio idraulico 16,8 m, 6 sfili. Compatta e veloce da posizionare, ideale per interventi rapidi in centri urbani e cantieri con accesso limitato.' },
   // CAMION
   { id: 'c1', name: 'SCANIA R770 4 ASSI', cat: 'Camion', cap: '770 CV — V8', img: '/images/camion-1.webp', desc: 'Motrice di punta della flotta. 770 CV V8, 4 assi per i carichi più impegnativi. Abbinata alla gru Effer 955 per i sollevamenti più pesanti.' },
   { id: 'c2', name: 'SCANIA R730 4 ASSI', cat: 'Camion', cap: '730 CV — V8', img: '/images/camion-2.webp', desc: 'Potenza V8 da 730 CV su 4 assi. Abbinata alla gru Effer 685 per cantieri edili complessi e montaggi di carpenteria metallica.' },
@@ -193,7 +193,7 @@ export default function Home() {
       {modal && (
         <div onClick={() => setModalId(null)} style={{ position: 'fixed', inset: 0, zIndex: 200, background: 'rgba(22,24,27,0.75)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
           <div onClick={e => e.stopPropagation()} style={{ background: S.dark, border: `1px solid ${S.border}`, maxWidth: 680, width: '100%', overflow: 'hidden' }}>
-            <div style={{ height: 280, overflow: 'hidden', position: 'relative' }}>
+            <div style={{ aspectRatio: '4 / 3', maxHeight: '48vh', width: '100%', overflow: 'hidden', position: 'relative' }}>
               {modal.img ? <img src={modal.img} alt={modal.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#ECEEF1', color: S.gray, fontSize: 14, fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase' }}>Foto in arrivo</div>}
               <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 60%)' }} />
               <button onClick={() => setModalId(null)} style={{ position: 'absolute', top: 16, right: 16, background: 'rgba(0,0,0,0.7)', border: `1px solid ${S.border}`, color: S.text, width: 36, height: 36, cursor: 'pointer', fontSize: 20, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>×</button>
@@ -396,7 +396,7 @@ export default function Home() {
                 onMouseEnter={e => (e.currentTarget.style.background = '#F4F5F7')}
                 onMouseLeave={e => (e.currentTarget.style.background = S.dark)}
               >
-                <div style={{ height: 190, overflow: 'hidden', position: 'relative' }}>
+                <div style={{ aspectRatio: '4 / 3', overflow: 'hidden', position: 'relative' }}>
                   {item.img ? (
                     <LazyImg src={item.img} alt={item.name} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.5s' }}
                       onMouseEnter={e => (e.currentTarget.style.transform = 'scale(1.05)')}

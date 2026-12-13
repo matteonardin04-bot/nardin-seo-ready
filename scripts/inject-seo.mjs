@@ -87,11 +87,11 @@ const staticContent = `
         <h2>Parco Mezzi — Flotta Proprietaria</h2>
         <h3>Autogrù</h3>
         <ul>
-          <li>Effer 955 6S + Jib 6S — 734 kNm, sbraccio oltre 30 m</li>
-          <li>Effer 685 — portata max 19 t, sbraccio 30 m</li>
-          <li>Hiab iQ 708 — classe 60-70 t/m, sbraccio verticale 40 m</li>
-          <li>Effer 525 6S + Jib 6S — 446 kNm</li>
-          <li>Effer 375 — compatta, per centri urbani</li>
+          <li>Effer 955 6S + Jib 6S — fino a 95 t/m, 734 kNm, portata 24 t, sbraccio oltre 30 m</li>
+          <li>Effer 685 — portata max 16 t, sbraccio 30 m</li>
+          <li>Hiab iQ 708 — classe 60 t/m, portata 20 t, 7 sfili</li>
+          <li>Effer 525 6S + Jib 6S — portata 14,5 t, jib fino a 29 m, 446 kNm</li>
+          <li>Effer 375 — circa 10,5 t, sbraccio 16,8 m, 6 sfili</li>
         </ul>
         <h3>Camion</h3>
         <ul>
