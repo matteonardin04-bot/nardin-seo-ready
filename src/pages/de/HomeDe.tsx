@@ -186,7 +186,7 @@ export default function HomeDe() {
         #logos { animation: logos 80s linear infinite; display: flex; width: max-content; align-items: center; }
         #logos-wrap:hover #logos { animation-play-state: paused; }
         @media (max-width: 899px) { #ticker { animation-duration: 13s; } #logos { animation-duration: 57s; } }
-        @media (prefers-reduced-motion: reduce) { #ticker, #logos { animation: none; } }
+
         input:focus, textarea:focus, select:focus { border-color: #EA580C !important; }
         @media (max-width: 899px) { .mobile-cta-bar { display: flex !important; } body { padding-bottom: 64px; } }
       `}</style>
