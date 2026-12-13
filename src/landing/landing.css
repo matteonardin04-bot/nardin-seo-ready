@@ -411,5 +411,7 @@
 .np .cases-te .gallery-3 figure{ aspect-ratio: 4 / 3; }
 .np .cases-te .gallery-3 figure:first-child{ grid-column: 1 / -1; aspect-ratio: 16 / 9; }
 @media (max-width: 1080px){.np .cases-te{ grid-template-columns: 1fr; }}
+.np .gallery-gru{ grid-template-columns: 1fr 1fr; }
+.np .gallery-gru figure{ aspect-ratio: 4 / 3; }
 .np .logos-track ul{ animation: none; }
 .np .form-err{ color: #B91C1C; font-size: 14px; margin-top: 10px; }
