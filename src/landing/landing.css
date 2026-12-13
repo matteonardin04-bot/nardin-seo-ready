@@ -404,5 +404,7 @@
 .np .hero-bg[data-bg="gru-525"], .np .hero-bg[style*="gru-525"]{ background-position: 50% 62%; }
 .np .unit .ph picture{ display: contents; }
 @media (max-width: 760px){.np .unit.top-unit .ph{ aspect-ratio: 4/5; }}
+.np .mmenu{ gap: 20px; padding: 64px 20px 32px; overflow-y: auto; }
+.np .mmenu > a:not(.cta-top){ font-size: clamp(24px, 7.5vw, 34px); line-height: 1.1; letter-spacing: .08em; text-align: center; }
 .np .logos-track ul{ animation: none; }
 .np .form-err{ color: #B91C1C; font-size: 14px; margin-top: 10px; }

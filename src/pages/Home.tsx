@@ -215,7 +215,7 @@ export default function Home() {
 
       {/* MOBILE MENU */}
       {menuOpen && (
-        <div style={{ position: 'fixed', inset: 0, zIndex: 150, background: S.black, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 24 }}>
+        <div style={{ position: 'fixed', inset: 0, zIndex: 150, background: S.black, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 20, padding: '64px 20px 32px', overflowY: 'auto' }}>
           <button onClick={closeMenu} aria-label="Chiudi menu" style={{ position: 'absolute', top: 20, right: 20, background: 'none', border: 'none', color: S.text, fontSize: 28, cursor: 'pointer' }}>×</button>
           {[
             { to: '/', label: 'Home' },
@@ -224,7 +224,7 @@ export default function Home() {
             { to: '/trasporto-gru-edili', label: 'Gru Edili' },
             { to: '/logistica-industriale', label: 'Logistica' },
           ].map(item => (
-            <Link key={item.to} to={item.to} onClick={closeMenu} style={{ color: S.text, textDecoration: 'none', cursor: 'pointer', fontFamily: S.bebas, fontSize: 34, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+            <Link key={item.to} to={item.to} onClick={closeMenu} style={{ color: S.text, textDecoration: 'none', cursor: 'pointer', fontFamily: S.bebas, fontSize: 'clamp(24px, 7.5vw, 34px)', lineHeight: 1.1, letterSpacing: '0.08em', textAlign: 'center', textTransform: 'uppercase' }}>
               {item.label}
             </Link>
           ))}
