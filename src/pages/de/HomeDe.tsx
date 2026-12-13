@@ -27,11 +27,11 @@ function trackWhatsAppClick() {
 
 const fleetData = [
   // GRU
-  { id: 'g1', name: 'EFFER 955 6S + JIB 6S', cat: 'Gru', cap: '734 kNm — Ausladung 30+ m', img: '/images/gru-1.webp', desc: 'Unser Spitzenkran. Max. Tragkraft 24 t, hydraulische Ausladung bis 16 m, mit Jib 6S über 30 m. PROGRESS-2.0-System. Für schwere Industriehübe, wo andere Fahrzeuge nicht hinkommen.' },
-  { id: 'g2', name: 'EFFER 685', cat: 'Gru', cap: 'Max. Tragkraft 19 t — Ausladung 30 m', img: '/images/gru-2.webp', desc: 'Max. Tragkraft 19 t, Ausladung bis 30 m mit Jib. Die Referenz für komplexe Baustellen und Stahlbaumontagen. Perfektes Gleichgewicht zwischen Tragkraft und Ausladung.' },
-  { id: 'g3', name: 'HIAB IQ 708', cat: 'Gru', cap: '60-70 mt — vertikale Reichweite 40 m', img: '/images/gru-3.webp', desc: 'Kran der neuesten Generation in der 60-70-mt-Klasse. Vertikale Reichweite bis 40 m, SPACEevo-Steuerung für millimetergenaue Bewegungen. Ideal für komplexe Industriemontagen.' },
-  { id: 'g4', name: 'EFFER 525 6S + JIB 6S', cat: 'Gru', cap: '446 kNm — vielseitig und präzise', img: '/images/gru-4.webp', desc: 'Lastmoment 446 kNm. Mit dem Jib 6S erreicht er große Ausladungen und bleibt dabei wendig. Die Wahl für enge Baustellen und schwieriges alpines Gelände.' },
-  { id: 'g5', name: 'EFFER 375', cat: 'Gru', cap: 'Kompakt und wendig — Innenstädte', img: '/images/gru-5.webp', desc: 'Der wendigste Kran der Flotte. Kompakt und schnell aufgestellt, ideal für schnelle Einsätze in Innenstädten, auf Baustellen mit eingeschränkter Zufahrt und überall dort, wo kurze Rüstzeiten entscheiden.' },
+  { id: 'g1', name: 'EFFER 955 6S + JIB 6S', cat: 'Gru', cap: 'Bis 95 mt — Ausladung über 30 m', img: '/images/gru-1.webp', desc: 'Unser Spitzenkran: bis 95 mt, Lastmoment 734 kNm. Max. Tragkraft 24 t, hydraulische Ausladung 16 m, mit Jib 6S über 30 m. PROGRESS-2.0-System. Für schwere Industriehübe, wo andere Fahrzeuge nicht hinkommen.' },
+  { id: 'g2', name: 'EFFER 685', cat: 'Gru', cap: 'Max. Tragkraft 16 t — Ausladung 30 m', img: '/images/gru-2.webp', desc: 'Max. Tragkraft 16 t, Ausladung bis 30 m mit Jib, PROGRESS-Steuerung. Die Referenz für komplexe Baustellen und Stahlbaumontagen.' },
+  { id: 'g3', name: 'HIAB IQ 708', cat: 'Gru', cap: 'Klasse 60 mt — Tragkraft 20 t', img: '/images/gru-3.webp', desc: 'Kran der neuesten Generation in der 60-mt-Klasse, max. Tragkraft 20 t, 7 Ausschübe. Ideal für komplexe Industriemontagen und präzise Bewegungen.' },
+  { id: 'g4', name: 'EFFER 525 6S + JIB 6S', cat: 'Gru', cap: 'Tragkraft 14,5 t — Jib bis 29 m', img: '/images/gru-4.webp', desc: 'Max. Tragkraft 14,5 t, Lastmoment 446 kNm, mit dem Jib 6S bis 29 m Ausladung bei hoher Wendigkeit. Die Wahl für enge Baustellen und schwieriges alpines Gelände.' },
+  { id: 'g5', name: 'EFFER 375', cat: 'Gru', cap: 'Ca. 10,5 t — Ausladung 16,8 m', img: '/images/gru-5.webp', desc: 'Der wendigste Kran der Flotte: ca. 10,5 t Tragkraft, hydraulische Ausladung 16,8 m, 6 Ausschübe. Kompakt und schnell aufgestellt, ideal für Innenstädte und Baustellen mit eingeschränkter Zufahrt.' },
   // CAMION
   { id: 'c1', name: 'SCANIA R770 4 ACHSEN', cat: 'Camion', cap: '770 CV — V8', img: '/images/camion-1.webp', desc: 'Das Spitzenfahrzeug der Flotte. 770 PS V8, 4 Achsen für die anspruchsvollsten Lasten. Kombiniert mit dem Effer 955 für die schwersten Hübe.' },
   { id: 'c2', name: 'SCANIA R730 4 ACHSEN', cat: 'Camion', cap: '730 CV — V8', img: '/images/camion-2.webp', desc: '730 PS V8-Leistung auf 4 Achsen. Kombiniert mit dem Effer 685 für komplexe Baustellen und Stahlbaumontagen.' },
@@ -186,7 +186,7 @@ export default function HomeDe() {
         #logos { animation: logos 80s linear infinite; display: flex; width: max-content; align-items: center; }
         #logos-wrap:hover #logos { animation-play-state: paused; }
         @media (max-width: 899px) { #ticker { animation-duration: 13s; } #logos { animation-duration: 57s; } }
-        @media (prefers-reduced-motion: reduce) { #ticker, #logos { animation: none; } }
+
         input:focus, textarea:focus, select:focus { border-color: #EA580C !important; }
         @media (max-width: 899px) { .mobile-cta-bar { display: flex !important; } body { padding-bottom: 64px; } }
       `}</style>
@@ -195,7 +195,7 @@ export default function HomeDe() {
       {modal && (
         <div onClick={() => setModalId(null)} style={{ position: 'fixed', inset: 0, zIndex: 200, background: 'rgba(22,24,27,0.75)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
           <div onClick={e => e.stopPropagation()} style={{ background: S.dark, border: `1px solid ${S.border}`, maxWidth: 680, width: '100%', overflow: 'hidden' }}>
-            <div style={{ height: 280, overflow: 'hidden', position: 'relative' }}>
+            <div style={{ aspectRatio: '4 / 3', maxHeight: '48vh', width: '100%', overflow: 'hidden', position: 'relative' }}>
               {modal.img ? <img src={modal.img} alt={modal.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#ECEEF1', color: S.gray, fontSize: 14, fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase' }}>Foto folgt</div>}
               <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 60%)' }} />
               <button onClick={() => setModalId(null)} style={{ position: 'absolute', top: 16, right: 16, background: 'rgba(0,0,0,0.7)', border: `1px solid ${S.border}`, color: S.text, width: 36, height: 36, cursor: 'pointer', fontSize: 20, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>×</button>
@@ -217,7 +217,7 @@ export default function HomeDe() {
 
       {/* MOBILE MENU */}
       {menuOpen && (
-        <div style={{ position: 'fixed', inset: 0, zIndex: 150, background: S.black, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 24 }}>
+        <div style={{ position: 'fixed', inset: 0, zIndex: 150, background: S.black, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 20, padding: '64px 20px 32px', overflowY: 'auto' }}>
           <button onClick={closeMenu} aria-label="Menü schließen" style={{ position: 'absolute', top: 20, right: 20, background: 'none', border: 'none', color: S.text, fontSize: 28, cursor: 'pointer' }}>×</button>
           {[
             { to: '/de', label: 'Home' },
@@ -226,7 +226,7 @@ export default function HomeDe() {
             { to: '/de/baukran-transport-montage', label: 'Baukrane' },
             { to: '/de/industrielogistik', label: 'Logistik' },
           ].map(item => (
-            <Link key={item.to} to={item.to} onClick={closeMenu} style={{ color: S.text, textDecoration: 'none', cursor: 'pointer', fontFamily: S.bebas, fontSize: 34, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+            <Link key={item.to} to={item.to} onClick={closeMenu} style={{ color: S.text, textDecoration: 'none', cursor: 'pointer', fontFamily: S.bebas, fontSize: 'clamp(24px, 7.5vw, 34px)', lineHeight: 1.1, letterSpacing: '0.08em', textAlign: 'center', textTransform: 'uppercase' }}>
               {item.label}
             </Link>
           ))}
@@ -398,7 +398,7 @@ export default function HomeDe() {
                 onMouseEnter={e => (e.currentTarget.style.background = '#F4F5F7')}
                 onMouseLeave={e => (e.currentTarget.style.background = S.dark)}
               >
-                <div style={{ height: 190, overflow: 'hidden', position: 'relative' }}>
+                <div style={{ aspectRatio: '4 / 3', overflow: 'hidden', position: 'relative' }}>
                   {item.img ? (
                     <LazyImg src={item.img} alt={item.name} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.5s' }}
                       onMouseEnter={e => (e.currentTarget.style.transform = 'scale(1.05)')}
