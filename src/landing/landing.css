@@ -403,5 +403,6 @@
 @media (max-width: 760px){.np .unit.top-unit{ grid-template-columns: 1fr; }}
 .np .hero-bg[data-bg="gru-525"], .np .hero-bg[style*="gru-525"]{ background-position: 50% 62%; }
 .np .unit .ph picture{ display: contents; }
+@media (max-width: 760px){.np .unit.top-unit .ph{ aspect-ratio: 4/5; }}
 .np .logos-track ul{ animation: none; }
 .np .form-err{ color: #B91C1C; font-size: 14px; margin-top: 10px; }
