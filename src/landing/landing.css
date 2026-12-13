@@ -394,7 +394,12 @@
 .np .mbar a.call{ background: #C2410C; color: #fff; }
 .np .mbar a.wa{ background: #15803D; color: #fff; }
 .np .mbar a:not(.call):not(.wa){ background: #F4F5F7; color: #15171A; border: 1px solid #E3E5E8; }
-.np .unit .ph img[src*="gru-955"]{ object-position: 50% 82%; }
-.np .unit .ph img[src*="gru-525"]{ object-position: 50% 75%; }
+.np .unit .ph.fit{ position: relative; }
+.np .unit .ph.fit::before{ content: ""; position: absolute; inset: -24px; background: center / cover no-repeat; filter: blur(16px) brightness(.92); }
+.np .unit .ph.fit-gru-955::before{ background-image: url("/images/gru-955.webp"); }
+.np .unit .ph.fit-gru-525::before{ background-image: url("/images/gru-525.webp"); }
+.np .unit .ph.fit img{ position: relative; object-fit: contain; }
+.np .unit.top-unit{ grid-template-columns: 1.6fr 1fr; }
+@media (max-width: 760px){.np .unit.top-unit{ grid-template-columns: 1fr; }}
 .np .logos-track ul{ animation: none; }
 .np .form-err{ color: #B91C1C; font-size: 14px; margin-top: 10px; }
